@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulario de Estudiante</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group { 
+            margin-bottom: 15px; 
+        }
+        label { 
+            display: inline-block; 
+            width: 150px; 
+            font-weight: bold;
+        }
+        input[type="text"], 
+        input[type="number"], 
+        input[type="email"] { 
+            width: 250px; 
+            padding: 8px; 
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button { 
+            padding: 10px 20px; 
+            background-color: #4CAF50; 
+            color: white; 
+            border: none; 
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de Registro de Estudiante</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_nombre">Nombre:</label>
+                {{ form.nombre }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_apellido">Apellido:</label>
+                {{ form.apellido }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_edad">Edad:</label>
+                {{ form.edad }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_correo">Correo electrónico:</label>
+                {{ form.correo }}
+            </div>
+            
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+</body>
+</html>
